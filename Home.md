@@ -42,4 +42,4 @@ The values in the meta should be adjusted for your specific scanner and scanner 
 Selection rules should be suitable to select the study (i.e. exam), thus should be non-specific at the series level.
 
 ## analysis / results
-TODO
+See [Functional description of submodules](https://github.com/MedPhysQC/MR_ACR/wiki/Functional-description-of-submodules)
