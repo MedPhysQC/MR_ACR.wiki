@@ -21,17 +21,19 @@ TODO
 ## Selector
 TODO
 
-### Input data
+### input data
 The module is intended for use in dicom_study mode.
 
-### Config
-Series selection is implemented in each sub-module and must be configured.
+### config / runtime parameters
+The config mainly has two purposes:
+1. Series selection is implemented in each submodule and must be configured. Each submodule has a separate section in the config. Depending on the submodule, a variety of criteria may be configured, such as Series Description, number of images in the series, and the image to analyze within that series.
+1. analysis parameters, such as ROI size and position, type of B0 map etc. These are specific for each submodule and may be tuned to e.g. phantom dimensions.
 
-### Meta
-TODO
+### meta / constraints for results
+The values in the meta should be adjusted for your specific scanner and scanner software version.
 
-### Rules
-TODO
+### rules
+Selection rules should be suitable to select the study (i.e. exam), thus should be non-specific at the series level.
 
-## Analysis / Results
+## analysis / results
 TODO
