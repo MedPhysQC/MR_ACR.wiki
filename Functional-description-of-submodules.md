@@ -1,3 +1,5 @@
+### Copied from Matlab module. TODO: update for python version
+
 The WADlab2_MR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
 [ACR large phantom guidance](https://www.acraccreditation.org/-/media/ACRAccreditation/Documents/MRI/LargePhantomGuidance.pdf?la=en)
 are implemented in this Matlab module. The module has been tested for GE, Philips, Siemens and Toshiba MRI scanners for the standard ACR scan protocol.
