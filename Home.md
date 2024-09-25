@@ -25,7 +25,7 @@ TODO
 The module is intended for use in dicom_study mode.
 
 ### config / runtime parameters
-The config mainly has two purposes:
+The config mainly serves two purposes:
 1. Series selection is implemented in each submodule and must be configured. Each submodule has a separate section in the config. Depending on the submodule, a variety of criteria may be configured, such as Series Description, number of images in the series, and the image to analyze within that series.
 1. analysis parameters, such as ROI size and position, type of B0 map etc. These are specific for each submodule and may be tuned to e.g. phantom dimensions.
 
