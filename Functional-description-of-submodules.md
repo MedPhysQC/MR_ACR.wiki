@@ -28,19 +28,18 @@ _Results of the analysis_
 ### geometry_xy
 Calculate diameter in horizontal and vertical directions of a round (or elliptical) phantom. All images showing a feature-less plain image are suitable. Analysis follows these steps:
 
-1. image interpolation (optional)
+Measure the diameter in horizontal and vertical directions of a circular (cylindrical or spherical) phantom. All images showing a feature-less plain image are suitable. Analysis follows these steps:
+
+1. image upsampling
 1. edge detection using Canny edge filter:
    - calculate norm of gradient
    - thresholding on norm of gradient
-   - thinning of edge by one of following two options:
-     a) selection of pixel with largest gradient
-     b) find zero-crossing of 2nd derivative by sub-pixel interpolation
 1. fit ellipse to detected/selected edge points
-1. selection of points based on angle (to exclude edge pixels at location
-   of the air bubble in the phantom) and distance from fitted edge ( to
+1. selection of points based on location (to exclude edge pixels at location
+   of the air bubble in the phantom) and distance from fitted edge (to
    exclude falsely detected edge points (2nd and 3rd iteration). These 
    parameters are configurable.
-1. repeat steps 3 and 4 twice (three iterations in total)
+1. repeat previous two steps
 
 _Results of the analysis_
 * Geometrie X - Diameter [mm]: horizontal diameter
@@ -49,7 +48,7 @@ _Results of the analysis_
 The fitted ellips is shown as overlay on the image.
 
 
-### signal_noise_ratio
+### geometry_z
 This action evaluates the length of the ACR phantom in head-feet direction on mid-saggital slice (the actual length is 148 or 147.5 mm)
 
 Input: SAG series on ACR phantom, for best results rotate the image (in-plane rotation during slice planning) 2 to 5 degrees for edge pixel subsampling. Analysis is performed on first image in series
@@ -111,28 +110,28 @@ _Results of the analysis_
 Images to check the integrity of the analysis are provided: an edge image and the regular image, both with the fitted edge as overlay in red, and an indication which part of the edge was fitted in blue.
 
 ### signal_noise_ratio
-Calculate SNR, ghosting en signaal (B1) uniformity.
-
-* **SNR** - 
 SNR is calculated by dividing the mean value of the signal S of a large ROI inside the phantom by the SD of an ROI in the background. The SD is calculated over all pixels that are outside the phantom within 4 ROIs in the corners of the image. The calculated ratio S / SD is multiplied by a factor 0.655 to correct for the fact that a magnitude image is used. Thus:
 SNR = 0.655 * S / SD
 The phantom ROI size, and the background ROI size and position are configurable.
 
-* **Ghosting** - 
+_Results of the analysis_
+* Combined coils - SNR: SNR
+
+### ghosting
 For the calculation of ghosting G the ACR definition is used:
 G = 100% * (Sghost - Sbckg) / (2.0 * S)
 Where Sghost is the average signal over the ghost ROI (rectangular, next to phantom), the highest signal is taken from the two ROIs on both sides of the phantom. Sbckg is the average signal of the ROIs in the 4 corners of the image, and S is the signal in the phantom.
 
-* **Signal (B1) uniformity** - 
-For the signal uniformity U the ACR definition is also maintained. The maximum (Smax) and minimum (Smin) signal value is searched for within a small ROI (size 1/10 of the phantom ROI), where the search area is limited to the phantom ROI.
-U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )  
-
-
 _Results of the analysis_
-* Combined coils - SNR: SNR
 * Row - Ghosting [%]: ghosting in horizontal direction
 * Col - Ghosting [%]: ghosting in vertical direction
 * Phase encoding direction: from DICOM header, information to aid interpretation of ghosting.
+
+### image_uniformity
+For the signal uniformity U the ACR definition is also maintained. The maximum (Smax) and minimum (Smin) signal value is searched for within a small ROI (size 1/10 of the phantom ROI), where the search area is limited to the phantom ROI.
+U = 100% * (1 - (Smax - Smin) / (Smax + Smin) )  
+
+_Results of the analysis_
 * Image - Uniformity [%]: B1 uniformity
 
 
@@ -147,4 +146,3 @@ TODO: Import B0 map from a DIXON sequence.
 * `SiemensServiceStimEcho` For the service sequence with stimulated echoes, this only gives a result as an image, but not a number.
 * `GE_VUMC_custom` Custom sequence VUmc in research mode
 * `GE_B0map` Type-in ​​product sequence GE (scans only in iso-center)
-* `ToshibaAAS` Product shim sequence. By default, it is not sent with DICOM send, therefore requires special setting DICOM node on the scanner
