@@ -1,31 +1,31 @@
 ### Copied from Matlab module. TODO: update for python version
 
-The WADlab2_MR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
+The MR_ACR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
 [ACR large phantom guidance](https://www.acraccreditation.org/-/media/ACRAccreditation/Documents/MRI/LargePhantomGuidance.pdf?la=en)
-are implemented in this Matlab module. The module has been tested for GE, Philips, Siemens and Toshiba MRI scanners for the standard ACR scan protocol.
-This repository contains the compiled Matlab code. The source code can be found here: 
-[https://github.com/wadqc/WAD_AnalysisMatlab](https://github.com/wadqc/WAD_AnalysisMatlab)
+are implemented in this module. The module has been tested for GE, Philips and Siemens MRI scanners for the standard ACR scan protocol.
 
-Implemented actions are
-1. [WAD_MR_TxAmplFreq](WAD_MR#wad_mr_txamplfreq): Transmitter amplitude andfrequentie from the DICOM header.
-1. [WAD_MR_geomXY](WAD_MR#wad_mr_geomxy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse slice is used.
-1. [WAD_MR_geomZ](WAD_MR#wad_mr_geomz): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
-1. [WAD_MR_SNR](WAD_MR#wad_mr_snr): SNR of the (phased array: combined coils) image, ghosting en signal (B1) uniformity.
-1. [WAD_MR_SNR_MultiChannel](WAD_MR#wad_mr_multichannel): SNR analysis for each coil element of a phased array coil.
-1. [WAD_MR_B0_uniformity](WAD_MR#wad_mr_b0_uniformity): Uniformity of the static (B0) field.
+Implemented actions/submodules are
+1. [rf_tx_amplitude](MR_ACR#rf_tx_amplitude): Transmitter amplitude and frequency from the DICOM header.
+1. resonance_frequency
+1. [geometry_xy](MR_ACR#geometry_xy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse plain-water slice is used.
+1. [geometry_z](MR_ACR#geometry_z): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
+1. [signal_noise_ratio](MR_ACR#signal_noise_ratio): SNR of the (phased array: combined coils) image, ghosting en signal (B1) uniformity.
+1. ghosting
+1. image_uniformity
+1. [signal_noise_ratio_uncombined](MR_ACR#signal_noise_ratio_uncombined): SNR analysis for each coil element of a phased array coil.
+1. [B0_uniformity](MR_ACR#B0_uniformity): Uniformity of the static (B0) field.
 
-For a description of the scan protocol please refer to the NVKF recommendations for QC of MRI.
-[TO DO: add scan protocol descriptions]
+For a description of the scan protocol please refer to the NVKF recommendations for QC of MRI. Please find some additional hints and tips [here](https://github.com/MedPhysQC/MR_ACR/wiki#acquisition-protocol).
 
 ## Functional description
-### WAD_MR_TxAmplFreq
+### rf_tx_amplitude
 Gets several parameters from the DICOM header, in particular the transmitter amplitude and frequency. The availability of these parameters depends on the manufacturer. The module config takes parameters to define where/how to get these.
 
 _Results of the analysis_
 * Transmitter - Amplitude: for GE en Siemens available in a private field
 * Transmitter - Freq Offset: copied from DICOM field ImagingFrequency (configurable). Transmitter frequency is relative to a reference frequency, if this reference is not configured it is calculated from the field strength (DICOM tag MagneticFieldStrength).
 
-### WAD_MR_geomXY
+### geometry_xy
 Calculate diameter in horizontal and vertical directions of a round (or elliptical) phantom. All images showing a feature-less plain image are suitable. Analysis follows these steps:
 
 1. image interpolation (optional)
@@ -49,7 +49,7 @@ _Results of the analysis_
 The fitted ellips is shown as overlay on the image.
 
 
-### WAD_MR_geomZ
+### signal_noise_ratio
 This action evaluates the length of the ACR phantom in head-feet direction on mid-saggital slice (the actual length is 148 or 147.5 mm)
 
 Input: SAG series on ACR phantom, for best results rotate the image (in-plane rotation during slice planning) 2 to 5 degrees for edge pixel subsampling. Analysis is performed on first image in series
@@ -110,7 +110,7 @@ _Results of the analysis_
 
 Images to check the integrity of the analysis are provided: an edge image and the regular image, both with the fitted edge as overlay in red, and an indication which part of the edge was fitted in blue.
 
-### WAD_MR_SNR
+### signal_noise_ratio
 Calculate SNR, ghosting en signaal (B1) uniformity.
 
 * **SNR** - 
@@ -136,10 +136,10 @@ _Results of the analysis_
 * Image - Uniformity [%]: B1 uniformity
 
 
-### WAD_MR_SNR_MultiChannel
+### signal_noise_ratio_uncombined
 SNR calculated similar to WAD_MR_SNR, per coil element of a phased array coil. The coil images have to be saved separately to make this calculation, this is only possible with Siemens in a standard way. With the other manufacturers, access to Service or Research mode is necessary.
 
-### WAD_MR_B0_uniformity
+### B0_uniformity
 Calculation of uniformity of the B0 field. Since this is very manufacturer-specific, implementations have been made per manufacturer. The configuration file must indicate which "action" function is to be used. Currently implemented:
 * `PhilipsDoubleEcho` For product version protocol gradient echo with 2 echo times, and phase images.
 TODO: Import B0 map from a DIXON sequence.
