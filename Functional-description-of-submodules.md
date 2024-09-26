@@ -1,5 +1,3 @@
-### Copied from Matlab module. TODO: update for python version
-
 The MR_ACR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
 [ACR large phantom guidance](https://www.acraccreditation.org/-/media/ACRAccreditation/Documents/MRI/LargePhantomGuidance.pdf?la=en)
 are implemented in this module. The module has been tested for GE, Philips and Siemens MRI scanners for the standard ACR scan protocol.
