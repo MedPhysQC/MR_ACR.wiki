@@ -140,7 +140,9 @@ SNR calculated similar to WAD_MR_SNR, per coil element of a phased array coil. T
 Calculation of uniformity of the B0 field. Since this is very manufacturer-specific, implementations have been made per manufacturer. The configuration file must indicate which "action" function is to be used. Currently implemented:
 * `PhilipsDoubleEcho` For product version protocol gradient echo with 2 echo times, and phase images.
 TODO: Import B0 map from a DIXON sequence.
-* `SiemensPhaseDifference` For product version B0-folder, it falls under fMRI license. Note that the B0 map is only possible with 2nd order shim (if available), so that existing disruptions are 'scammed away'.
+* `SiemensPhaseDifference` For product version B0-folder, it falls under fMRI license. Note that the B0 map is only possible with 2nd order shim (if available), so that existing disruptions are 'shimmed away'.
 * `SiemensServiceStimEcho` For the service sequence with stimulated echoes, this only gives a result as an image, but not a number.
 * `GE_VUMC_custom` Custom sequence VUmc in research mode
 * `GE_B0map` Type-in ​​product sequence GE (scans only in iso-center)
+
+Instead of the min and max values of B0, a slightly more robust statistic is taken, that is the 0.1 percentile and the 99.9 percentile. B0 homogeneity is calculated as the difference between those two percentiles.
