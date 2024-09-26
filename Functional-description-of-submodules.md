@@ -21,7 +21,6 @@ Gets several parameters from the DICOM header, in particular the transmitter amp
 
 _Results of the analysis_
 * Transmitter - Amplitude: for GE en Siemens available in a private field
-* Transmitter - Freq Offset: copied from DICOM field ImagingFrequency (configurable). Transmitter frequency is relative to a reference frequency, if this reference is not configured it is calculated from the field strength (DICOM tag MagneticFieldStrength).
 
 ### geometry_xy
 Calculate diameter in horizontal and vertical directions of a round (or elliptical) phantom. All images showing a feature-less plain image are suitable. Analysis follows these steps:
