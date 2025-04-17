@@ -8,7 +8,7 @@ Implemented actions/submodules are
 1. [geometry_xy](MR_ACR#geometry_xy): In-plane geometry of a circular or elliptical phantom. Measures horizontal and vertical diameter. For the ACR phantom a transverse plain-water slice is used.
 1. [geometry_z](MR_ACR#geometry_z): Measures lenght of a cylindrical or cubical phantom. For the ACR phantom use a sagital slice.
 1. [signal_noise_ratio](MR_ACR#signal_noise_ratio): SNR of the (phased array: combined coils) image, ghosting en signal (B1) uniformity.
-1. ghosting
+1. [ghosting](MR_ACR#ghosting)
 1. image_uniformity
 1. [signal_noise_ratio_uncombined](MR_ACR#signal_noise_ratio_uncombined): SNR analysis for each coil element of a phased array coil.
 1. [B0_uniformity](MR_ACR#B0_uniformity): Uniformity of the static (B0) field.
@@ -138,9 +138,9 @@ SNR calculated similar to WAD_MR_SNR, per coil element of a phased array coil. T
 ### B0_uniformity
 Calculation of uniformity of the B0 field. Since this is very manufacturer-specific, implementations have been made per manufacturer. The configuration file must indicate which "action" function is to be used. Currently implemented:
 * `PhilipsDoubleEcho` For product version protocol gradient echo with 2 echo times, and phase images.
-TODO: Import B0 map from a DIXON sequence.
-* `SiemensPhaseDifference` For product version B0-folder, it falls under fMRI license. Note that the B0 map is only possible with 2nd order shim (if available), so that existing disruptions are 'shimmed away'.
-* `SiemensServiceStimEcho` For the service sequence with stimulated echoes, this only gives a result as an image, but not a number.
+* `Philips_B0map` For B0 maps with one magnitude image, and one B0 map image in Hz
+* `SiemensPhaseDifference` For product version B0-map, which is available under the fMRI license. Note that the B0 map is possible with 2nd order shim only (if 2nd order shim hardware is installed), which means that B0 inhomogeneities tend to be 'shimmed away'.
+* `SiemensServiceStimEcho` For the service sequence with stimulated echoes. This only gives a result as an image, but not a number.
 * `GE_VUMC_custom` Custom sequence VUmc in research mode
 * `GE_B0map` Type-in ​​product sequence GE (scans only in iso-center)
 
