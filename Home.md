@@ -2,6 +2,8 @@
 ## Summary
 This module is intended to analyze series of the MRI ACR large phantom. Series analysis include SNR, geometry (phantom diameter and length), image uniformity, ghosting and B0-homogeneity. These metrics are all calculated from the "plain" water images of the ACR large phantom. The module may be used for other phantoms, including the small ACR phantom, if configuration parameters are adjusted.
 
+A Digital Reference Object (DRO) or synthetic test dataset is available for this module at [wadqc/WADQC_MR_ACR_DRO](https://github.com/wadqc/WADQC_MR_ACR_DRO). It is intended to test/validate this MR_ACR analysis module. The repo includes two DRO sample datasets and the Python code that was used to generate them. Also a selector export for this MR_ACR module is included. Note: make sure you install the latest MR_ACR module first, then import the Selector and choose the option to attach it to the already installed module.
+
 ## Status
 Testing of release candidates
 
