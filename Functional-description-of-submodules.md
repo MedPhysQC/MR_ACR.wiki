@@ -1,6 +1,7 @@
 The MR_ACR analysis module is intended to be used for QC of MRI scanners by analyzing images of the large ACR phantom. Several tests described in the
 [ACR large phantom guidance](https://www.acraccreditation.org/-/media/ACRAccreditation/Documents/MRI/LargePhantomGuidance.pdf?la=en)
 are implemented in this module. The module has been tested for GE, Philips and Siemens MRI scanners for the standard ACR scan protocol.
+The module is known to work with the J.M. Specialty Parts Large ACR phantom (inner diameter 190 mm) and with the Diagnomatic Pro-MRI phantom (inner diameter 204 mm). It is expected to work with the Pro-MRI ACR Large (inner diameter 190 mm) and Medium phantom (inner diameter 165 mm) phantoms.
 
 Implemented actions/submodules are
 1. [rf_tx_amplitude](MR_ACR#rf_tx_amplitude): Transmitter amplitude and frequency from the DICOM header.
